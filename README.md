@@ -50,38 +50,44 @@ This dataset is widely used in **predictive maintenance research**.
 
 ---
 
-##  System Architecture
-
-┌──────────────┐
-│ Sensors │
-│──────────────│
-│ Vibration │
-│ Current (I) │
-│ Speed (n) │
-└──────┬───────┘
-│
-▼
-┌──────────────────────────────┐
-│ Feature Engineering │
-│ • Signal features │
-│ • Physics calculations │
-└──────┬───────────────────────┘
-│
-▼
-┌──────────────────────────────┐
-│ AI & Decision Layer │
-│ • LSTM → Bearing health │
-│ • Physics rules → Motor state│
-└──────┬───────────────────────┘
-│
-▼
-┌──────────────────────────────┐
-│ Outputs │
-│ • Fault detection │
-│ • Energy waste alerts │
-│ • Maintenance recommendations│
-└──────────────────────────────┘
-
+## 🏗️ System Architecture
+```
+┌─────────────────────┐
+│   Sensor Layer      │
+│─────────────────────│
+│  • Vibration        │
+│  • Current (I)      │
+│  • Speed (RPM)      │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────────────────────┐
+│   Feature Engineering Layer         │
+│─────────────────────────────────────│
+│  • Signal preprocessing             │
+│  • Physics-based calculations       │
+│  • Power, Torque, Omega             │
+└──────────┬──────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────┐
+│   AI & Decision Layer               │
+│─────────────────────────────────────│
+│  • LSTM → Bearing Health Detection  │
+│  • Physics Rules → Motor State      │
+│  • Hybrid AI + Physics Logic        │
+└──────────┬──────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────┐
+│   Output & Action Layer             │
+│─────────────────────────────────────│
+│  • Fault Detection Alerts           │
+│  • Energy Waste Identification      │
+│  • Maintenance Recommendations      │
+│  • Cost Savings Analysis            │
+└─────────────────────────────────────┘
+```
 
 ---
 
