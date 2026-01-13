@@ -111,26 +111,44 @@ This dataset is widely used in **predictive maintenance research**.
 - Frequency-domain: FFT energy, spectral features
 
 #### Physics-Based Features (Estimated)
-The following equations are applied using measured current and speed:
 
-\[
-P = U \cdot I \cdot \cos(\varphi)
-\]
+The following equations are applied using measured current and speed to derive additional features:
 
-\[
-\omega = \frac{2\pi n}{60}
-\]
+**Electrical Power:**
+$$P = U \cdot I \cdot \cos(\varphi)$$
 
-\[
-P_{mec} = P - P_{no\_load}
-\]
+Where:
+- $P$ = Electrical power (W)
+- $U$ = Voltage (V)
+- $I$ = Current (A)
+- $\cos(\varphi)$ = Power factor
 
-\[
-C = \frac{P_{mec}}{\omega}
-\]
+**Angular Velocity:**
+$$\omega = \frac{2\pi n}{60}$$
 
->  These values are **engineered features**, not ground truth measurements.
+Where:
+- $\omega$ = Angular velocity (rad/s)
+- $n$ = Speed (RPM)
 
+**Mechanical Power:**
+$$P_{mec} = P - P_{vide}$$
+
+Where:
+- $P_{mec}$ = Mechanical power (W)
+- $P_{vide}$ = No-load power (W)
+
+**Torque:**
+$$C = \frac{P_{mec}}{\omega}$$
+
+Where:
+- $C$ = Torque (N·m)
+- $P_{mec}$ = Mechanical power (W)
+- $\omega$ = Angular velocity (rad/s)
+
+> ⚠️ **Important Note:**  
+> These values are **engineered features**, not ground truth measurements. They are calculated estimates based on electrical parameters and theoretical motor equations to enhance the predictive model's understanding of the system's physical state.
+
+---
 **Purpose of physics features**
 - Motor state detection
 - Energy analysis
